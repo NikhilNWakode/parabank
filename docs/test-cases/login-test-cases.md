@@ -9,7 +9,7 @@ Automated in `tests/ui/login.spec.ts`.
 | TC-LOGIN-002 | Positive | Session persists across reload **(R)** | Log in, reload the page | Still on Accounts Overview, still welcomed by name |
 | TC-LOGIN-003 | Positive, smoke | Log out **(R)** | Log in, click Log Out | Login form shown; Log Out link gone |
 | TC-LOGIN-004 | Positive, security | No data after log out **(R)** | Log in, note the account number, log out, open overview.htm | Account table and account number not shown |
-| TC-LOGIN-005 | Negative, smoke | Wrong password **(R)** | Valid username with a wrong password | "The username and password could not be verified." |
+| TC-LOGIN-005 | Negative | Wrong password **(R)** | Valid username with a wrong password | "The username and password could not be verified." |
 | TC-LOGIN-006 | Negative | Unknown user | Username that has never been registered | Same message as TC-LOGIN-005 (no hint about whether the user exists) |
 | TC-LOGIN-007 | Negative | Both fields empty | Click Log In with both fields empty | "Please enter a username and password." |
 | TC-LOGIN-008 | Negative | Username empty | Password only | "Please enter a username and password." |
@@ -23,4 +23,4 @@ Automated in `tests/ui/login.spec.ts`.
 | TC-LOGIN-016 | Negative, known bug | Protected page while logged out | Open overview.htm without a session | Login prompt. **Actual: internal error (BUG-001)** |
 | TC-LOGIN-017 | Negative, smoke, security | Wrong credentials never log in **(R)** | Wrong password for a real user, then an unknown username | Each time: still on the login page, login form visible, no Log Out link. Passes regardless of BUG-013's message |
 
-> **Note (BUG-013):** since 2026-12-16 the live site answers every wrong login with "An internal error has occurred" (HTTP 500). TC-LOGIN-005, 006, 010, 012, 013, 014 and 015 still check the correct message and are marked with `test.fail()` until this is fixed.
+> **Note (BUG-013):** since 2026-12-16 the live site usually answers a wrong login with "An internal error has occurred" (HTTP 500). TC-LOGIN-005, 006, 010, 012, 013, 014 and 015 still check the correct message and are marked with `test.fail()`. The bug is **intermittent**: while it is absent, these tests report "Expected to fail, but passed". TC-LOGIN-005 is therefore not in the smoke set; TC-LOGIN-017 covers the wrong-password case there.

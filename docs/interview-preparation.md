@@ -282,6 +282,8 @@ expect(await api.getBalanceCents(account)).toBe(before);
 ```
 I put `test.fail()` **after** the setup steps on purpose. If setup breaks (the site is down, say), the test fails as a real failure instead of being hidden as "expected".
 
+**Real example from this project (intermittent bug):** a CI run went red with TC-LOGIN-005 "Expected to fail, but passed": BUG-013 had disappeared. Before changing the tests I checked manually, and an hour later the bug was back. So I kept `test.fail()`, documented the bug as intermittent with timestamps, and moved TC-LOGIN-005 out of the smoke set so CI doesn't depend on it. Lesson: verify before changing tests, and a known bug that comes and goes needs a decision, not a quick fix.
+
 `test.fail()` covers the **whole** test, so any check inside it stops protecting you. Example: because of BUG-013, the wrong-password tests are expected to fail on the error message. If the site started *logging users in* with a wrong password, those tests would still just "fail as expected". So the important part, "a wrong password never logs you in", has its own normal, passing test: TC-LOGIN-017.
 
 **Alternatives:** `test.skip()` (hides the problem), `test.fixme()` (doesn't run at all), commenting the test out (worst option: nobody notices when the bug is fixed).

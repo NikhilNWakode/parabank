@@ -4,9 +4,12 @@ import { uniqueUsername } from '../../src/testData';
 
 /** Login - test cases: docs/test-cases/login-test-cases.md */
 
-// Since 2026-12-16 the live site answers EVERY wrong login with HTTP 500 "An internal error has
+// Since 2026-12-16 the live site usually answers a wrong login with HTTP 500 "An internal error has
 // occurred" instead of "could not be verified". The tests below still check the correct message
-// and are expected to fail until this is fixed. See docs/bug-reports/BUG-013-failed-login-internal-error.md
+// and are expected to fail. The bug is INTERMITTENT: on 2026-12-21 it disappeared for a while and
+// came back, so while it is absent these tests report "Expected to fail, but passed". They are kept
+// out of @smoke for that reason; TC-LOGIN-017 covers the wrong-password case in the smoke set.
+// See docs/bug-reports/BUG-013-failed-login-internal-error.md
 const BUG_013 = 'BUG-013: a failed login shows "An internal error has occurred" (HTTP 500)';
 test.describe('Login', { tag: '@login' }, () => {
   test.beforeEach(async ({ loginPage }) => {
@@ -78,7 +81,7 @@ test.describe('Login', { tag: '@login' }, () => {
   });
 
   test.describe('negative', () => {
-    test('TC-LOGIN-005 wrong password is rejected', { tag: ['@smoke', '@negative', '@known-bug'] }, async ({ loginPage, registeredCustomer: customer }) => {
+    test('TC-LOGIN-005 wrong password is rejected', { tag: ['@negative', '@known-bug'] }, async ({ loginPage, registeredCustomer: customer }) => {
       test.fail(true, BUG_013);
       await loginPage.login(customer.username, `${customer.password}x`);
       await loginPage.expectLoginError(LoginMessages.invalidCredentials);

@@ -1,12 +1,12 @@
 # Bug Report Index
 
-13 defects found in the ParaBank public demo (2026-12-16/17). BUG-001 to BUG-012 are reproducible, documented with evidence, and tracked by at least one automated test marked with `test.fail()`. BUG-013 appeared during testing on 2026-12-16 and was still present on 2026-12-21.
+13 defects found in the ParaBank public demo (2026-12-16/17). BUG-001 to BUG-012 are reproducible, documented with evidence, and tracked by at least one automated test marked with `test.fail()`. BUG-013 appeared during testing on 2026-12-16 and is **intermittent**: on 2026-12-21 it disappeared for a while and came back the same evening.
 A tracked test is reported as "expected to fail". When the bug is fixed the test turns red, signalling that its marker should be removed.
 
 | Severity | Count |
 |---|---|
 | High | 5 |
-| Medium | 6 (incl. BUG-013, under triage) |
+| Medium | 6 (incl. BUG-013, intermittent) |
 | Low | 2 |
 
 | ID | Severity | Area | Summary | Tracked by |
@@ -20,7 +20,7 @@ A tracked test is reported as "expected to fail". When the bug is fixed the test
 | [BUG-002](BUG-002-whitespace-only-required-fields.md) | Medium | Registration | Whitespace-only values pass "required" validation | TC-REG-014 |
 | [BUG-003](BUG-003-misleading-username-exists-error.md) | Medium | Registration | "This username already exists." shown for length or missing-field errors | TC-REG-013 |
 | [BUG-009](BUG-009-transfer-validation-never-shown.md) | Medium | Transfer UI | Transfer form validation never runs; a 400 is shown as "internal error" | TC-TRF-010, TC-TRF-011 |
-| [BUG-013](BUG-013-failed-login-internal-error.md) | Medium | Login | Failed web login now returns HTTP 500 "internal error" instead of "could not be verified" | TC-LOGIN-005, 006, 010, 012…015 |
+| [BUG-013](BUG-013-failed-login-internal-error.md) | Medium | Login | Failed web login returns HTTP 500 "internal error" instead of "could not be verified" (**intermittent**) | TC-LOGIN-005, 006, 010, 012…015 |
 | [BUG-008](BUG-008-zero-and-same-account-transfers.md) | Medium (low–medium) | Money | Zero-amount and same-account transfers accepted | TC-TRF-008, TC-TRF-009, API-TRF-008, API-TRF-011 |
 | [BUG-011](BUG-011-incorrect-http-status-codes.md) | Low (low–medium) | API | Wrong status codes: 400 instead of 401/404; 500 HTML or 404 for malformed input | API-AUTH-006, API-ACC-007, API-TRF-012 |
 | [BUG-012](BUG-012-create-account-response-balance.md) | Low | API | `createAccount` response reports balance 0 for a newly funded account | API-ACC-008 |

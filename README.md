@@ -66,7 +66,7 @@ npx playwright install chromium     # download the browser
 npm test               # all tests (about 20 minutes: tests run one at a time)
 npm run test:ui        # browser tests only
 npm run test:api       # API tests only
-npm run test:smoke     # the 21 most important tests
+npm run test:smoke     # the 20 most important tests
 npm run test:headed    # watch the browser while the UI tests run
 npm run typecheck      # TypeScript check without running tests
 ```
@@ -86,7 +86,7 @@ In GitHub Actions the report is uploaded as the `playwright-report` artifact of 
 
 ## Continuous integration
 The ParaBank demo is a shared public site that blocks clients sending too many requests (HTTP 429). GitHub's servers share IP addresses with many other users, so they get blocked much sooner than a home connection. To keep CI traffic low:
-- **Every push and pull request** runs the 21 `@smoke` tests (about 3 minutes).
+- **Every push and pull request** runs the 20 `@smoke` tests (about 3 minutes).
 - **The full suite** runs on GitHub only when started by hand: *Actions → Playwright Tests → Run workflow → suite: full*. Locally, run it with `npm test`.
 
 If a CI run fails during setup with `HTTP 429` or `HTTP 403`, the site has blocked GitHub's servers; that is an environment problem, not a test or product bug. The run's HTML report shows which it was.
@@ -143,7 +143,7 @@ All test cases are listed in [docs/test-cases](docs/test-cases/).
 | BUG-003 | Medium | "This username already exists" is shown for a username that is too long |
 | BUG-008 | Medium | $0.00 transfers and transfers to the same account are accepted |
 | BUG-009 | Medium | The transfer form's validation messages are never shown |
-| BUG-013 | Medium | Since 2026-12-16, every wrong login shows "An internal error has occurred" |
+| BUG-013 | Medium | Since 2026-12-16, a wrong login usually shows "An internal error has occurred" (intermittent) |
 | BUG-011 | Low | Wrong HTTP status codes (400 instead of 401 or 404) |
 | BUG-012 | Low | The create-account response shows a balance of 0 instead of $100.00 |
 
@@ -164,6 +164,8 @@ Playwright prints this as "113 passed", because an expected failure counts as a 
 Each of the 36 expected failures was checked: every one fails on its intended assertion (wrong status code, wrong balance or wrong message), not during setup.
 
 After that run, one test was added: TC-LOGIN-017 ("a wrong password does not log anyone in"), which keeps the login security check active while BUG-013 makes the message tests fail. It was run with the whole login suite on 2026-12-21: 17 of 17 behaved as expected (TC-LOGIN-017 passed). Total now: **114 tests (78 passing, 36 known bugs)**.
+
+**BUG-013 is intermittent.** Later the same day a CI smoke run reported TC-LOGIN-005 as "Expected to fail, but passed": the bug had disappeared. An hour later it was back (confirmed with curl and a local run). So the 7 BUG-013 tests keep `test.fail()`, and while the bug is absent they may show "Expected to fail, but passed". That is a signal to re-check the bug, not a test defect. TC-LOGIN-005 was removed from the smoke set so CI doesn't depend on this bug; TC-LOGIN-017 covers wrong passwords there.
 
 **Environment problems seen during testing** (not product bugs):
 - The demo changed its minimum opening deposit from $100.00 to $500.00. The tests now read the amount from the page instead of hard-coding it.

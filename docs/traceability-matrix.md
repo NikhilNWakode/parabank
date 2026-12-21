@@ -14,7 +14,7 @@ Test IDs link to `docs/test-cases/`, bugs to `docs/bug-reports/`.
 | R-REG-6 | Invalid input gets an accurate error message † | TC-REG-011, TC-REG-013 | n/a | ❌ BUG-003 |
 | R-REG-7 | International (non-ASCII) names are supported † | TC-REG-015 | n/a | ❌ BUG-004 |
 | R-AUTH-1 | Valid credentials log in; the session survives a reload; logout ends it | TC-LOGIN-001…004 | API-AUTH-001, 002 | ✅ Pass |
-| R-AUTH-2 | Invalid or missing credentials are rejected, case-sensitively, without revealing whether the user exists † | TC-LOGIN-005…015, 017 | API-AUTH-003…005 | ⚠️ API passes; UI: wrong logins are refused (TC-LOGIN-017 ✅) but show the wrong message ❌ BUG-013 (wrong logins show an internal error since 2026-12-16) |
+| R-AUTH-2 | Invalid or missing credentials are rejected, case-sensitively, without revealing whether the user exists † | TC-LOGIN-005…015, 017 | API-AUTH-003…005 | ⚠️ API passes; UI: wrong logins are refused (TC-LOGIN-017 ✅) but show the wrong message ❌ BUG-013 (wrong logins show an internal error since 2026-12-16; intermittent) |
 | R-AUTH-3 | Protected pages and endpoints require authentication † | TC-LOGIN-004, TC-LOGIN-016 | API-SEC-003 | ❌ BUG-001, **BUG-010** |
 | R-AUTH-4 | Customers may act only on their own data (object-level authorization) † | n/a | API-SEC-004…006 | ❌ **BUG-010** |
 | R-AUTH-5 | No sensitive data in responses or error pages † | TC-REG-015 | API-SEC-001, 002 | ⚠️ Pass in the API; ❌ BUG-004 in the UI |

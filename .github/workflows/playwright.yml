@@ -2,7 +2,7 @@ name: Playwright Tests
 
 # The ParaBank demo blocks clients that send too many requests (HTTP 429), and GitHub's
 # runners share IP addresses with many other users. So CI sends as little traffic as possible:
-#  - every push and pull request runs the @smoke tests only (21 tests, about 3 minutes)
+#  - every push and pull request runs the @smoke tests only (20 tests, about 3 minutes)
 #  - the full suite runs only when started by hand: Actions tab -> "Run workflow" -> suite: full
 on:
   push:
