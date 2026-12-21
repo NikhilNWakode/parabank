@@ -1,11 +1,21 @@
 name: Playwright Tests
 
+# The ParaBank demo blocks clients that send too many requests (HTTP 429), and GitHub's
+# runners share IP addresses with many other users. So CI sends as little traffic as possible:
+#  - every push and pull request runs the @smoke tests only (21 tests, about 3 minutes)
+#  - the full suite runs only when started by hand: Actions tab -> "Run workflow" -> suite: full
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
-  workflow_dispatch: # allows a manual run from the Actions tab
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Which tests to run
+        type: choice
+        options: [smoke, full]
+        default: smoke
 
 # Don't run two test runs against the shared demo site at the same time.
 concurrency:
@@ -34,7 +44,14 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Run tests
-        run: npx playwright test
+        env:
+          SUITE: ${{ inputs.suite || 'smoke' }} # push and pull request runs have no input: smoke
+        run: |
+          if [ "$SUITE" = "full" ]; then
+            npm test
+          else
+            npm run test:smoke
+          fi
 
       - name: Upload HTML report
         if: ${{ !cancelled() }}

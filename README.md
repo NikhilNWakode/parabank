@@ -15,7 +15,7 @@ I built this project to practice test automation on a realistic application. It 
 | [Playwright Test](https://playwright.dev) | Browser automation, API testing (`APIRequestContext`), test runner, HTML report |
 | TypeScript | Type checking of tests and page objects |
 | Node.js 20+ | Runtime |
-| GitHub Actions | Running the tests automatically on every push |
+| GitHub Actions | Running the smoke tests on every push, and the full suite on demand |
 
 ## Features tested
 | Feature | UI tests | API tests |
@@ -83,6 +83,13 @@ npm run report
 ```
 For a failed test the report shows the error, a screenshot and a **trace**: a step-by-step recording with the page, network calls and console output at each step.
 In GitHub Actions the report is uploaded as the `playwright-report` artifact of each run.
+
+## Continuous integration
+The ParaBank demo is a shared public site that blocks clients sending too many requests (HTTP 429). GitHub's servers share IP addresses with many other users, so they get blocked much sooner than a home connection. To keep CI traffic low:
+- **Every push and pull request** runs the 21 `@smoke` tests (about 3 minutes).
+- **The full suite** runs on GitHub only when started by hand: *Actions → Playwright Tests → Run workflow → suite: full*. Locally, run it with `npm test`.
+
+If a CI run fails during setup with `HTTP 429` or `HTTP 403`, the site has blocked GitHub's servers; that is an environment problem, not a test or product bug. The run's HTML report shows which it was.
 
 ## Sample test scenarios
 **UI: a valid transfer moves the exact amount (`TC-TRF-001`)**

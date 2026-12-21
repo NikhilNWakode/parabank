@@ -354,15 +354,18 @@ That's how I found that "This username already exists" was really caused by a mi
 
 **What:** A workflow (`.github/workflows/playwright.yml`) that runs the tests on GitHub's servers.
 
-**How:** On every push or pull request to `main`, or manually: install Node and dependencies → type-check → install Chromium → run the tests → upload the HTML report as an artifact. `concurrency` cancels an older run when a new one starts.
+**How:** Install Node and dependencies → type-check → install Chromium → run the tests → upload the HTML report as an artifact. Every push or pull request to `main` runs the `@smoke` tests; the full suite runs only when started by hand (`workflow_dispatch` with a `suite` choice). `concurrency` cancels an older run when a new one starts.
+
+**Why smoke only on push:** the first CI runs with the full suite failed because the demo site rate-limited GitHub's shared IP addresses (HTTP 429 while registering customers). That was an environment problem, not a test bug, so the fix was to send less traffic rather than add retries or long waits that would hide it.
 
 **Alternatives:** Jenkins, GitLab CI, Azure DevOps. The steps are the same.
 
 **Questions:**
 - What happens when you push code?
 - Where do you see the results of a CI run?
+- Your CI run failed with HTTP 429. Is that a bug? What did you change?
 
-**How to say it:** "Every push runs the type check and all tests on GitHub Actions. The HTML report is uploaded so anyone can download it and see the failures with screenshots and traces."
+**How to say it:** "Every push runs the type check and the smoke tests on GitHub Actions; I run the full suite on demand, because the public demo rate-limits GitHub's shared servers. The HTML report is uploaded so anyone can download it and see the failures with screenshots and traces."
 
 ---
 
